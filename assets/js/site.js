@@ -63,12 +63,29 @@
         dl[i] = lf[i] - th[i] + eps * .25 * m;
       }
     }
+    // entropy S = ln W, no k_B. Coarse grain the phases into BINS bins: the macrostate is how many
+    // sites sit in each bin, and W = N! / prod(n_k!) counts the ways of assigning sites to bins
+    // that give the same histogram (exact, from a table of ln n!). Uniformly random phases give
+    // the maximum, a synchronised lattice gives 0.
+    var BINS = 64, lfact = new Float64Array(N + 1), counts = new Int32Array(BINS), entEl = d.getElementById('ent');
+    for (j = 1; j <= N; j++) lfact[j] = lfact[j - 1] + Math.log(j);
+    var qn = Math.floor(N / BINS), rn = N % BINS;
+    var smax = lfact[N] - (BINS - rn) * lfact[qn] - rn * lfact[qn + 1];
+    function entropy() {
+      var q, k, lw = lfact[N];
+      if (!entEl) return;
+      counts.fill(0);
+      for (q = 0; q < N; q++) { k = Math.floor(th[q] * BINS); counts[k >= BINS ? BINS - 1 : k]++; }
+      for (k = 0; k < BINS; k++) lw -= lfact[counts[k]];
+      entEl.textContent = lw.toFixed(0) + ' (maximum ' + smax.toFixed(0) + ')';
+    }
     function advance() {
       for (j = 0; j < N; j++) { var u = th[j] + dl[j]; th[j] = u - Math.floor(u); }
       plan();
     }
     function draw() {
       var rgb = bgState.rgb, v, f;
+      entropy();
       for (j = 0; j < N; j++) {
         v = .5 + .5 * Math.cos(tau * (th[j] + s * dl[j]));
         px[4 * j] = rgb[0]; px[4 * j + 1] = rgb[1]; px[4 * j + 2] = rgb[2];
@@ -97,9 +114,34 @@
         th[i] = f - Math.floor(f);
       }
     }
+    // scrolling heats the lattice: every pixel scrolled re-randomises each site with
+    // probability HEAT / innerHeight, so a screenful of scrolling randomises most of it
+    var HEAT = 1, lastWheel = 0, lastY = scrollY;
+    function heat(px) {
+      var pr = Math.min(1, HEAT * px / innerHeight), i, f;
+      for (i = 0; i < N; i++) {
+        if (Math.random() < pr) { f = Math.random() - s * dl[i]; th[i] = f - Math.floor(f); }
+      }
+    }
+    function wheel(e) {
+      lastWheel = performance.now();
+      heat(Math.abs(e.deltaY) * (e.deltaMode === 1 ? 16 : 1));
+    }
+    function scrolled() {   // touch and keyboard scrolling, where there is no wheel event
+      var y = scrollY, dy = Math.abs(y - lastY);
+      lastY = y;
+      if (performance.now() - lastWheel > 200) heat(dy);
+    }
     addEventListener('pointermove', move);
+    addEventListener('wheel', wheel, { passive: true });
+    addEventListener('scroll', scrolled, { passive: true });
     raf = requestAnimationFrame(frame);
-    bgStop = function () { cancelAnimationFrame(raf); removeEventListener('pointermove', move); };
+    bgStop = function () {
+      cancelAnimationFrame(raf);
+      removeEventListener('pointermove', move);
+      removeEventListener('wheel', wheel);
+      removeEventListener('scroll', scrolled);
+    };
   }
 
   var t;
