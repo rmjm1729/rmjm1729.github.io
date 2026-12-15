@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Projects · Srinivasa Ramanujam</title>
+  <meta name="description" content="Personal page of Srinivasa Ramanujam, physics at IISER Kolkata. Notes, a blog and projects.">
+  <script>
+    try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script defer src="../assets/js/site.js"></script>
+</head>
+<body>
+  <canvas id="bg" class="bg" aria-hidden="true"></canvas>
+  <div class="bar">
+    <div class="bar-in">
+      <a class="brand" href="../">~/rmjm<span class="cur" aria-hidden="true"></span></a>
+      <nav aria-label="Main navigation">
+      <a href="../">Home</a>
+      <a href="../notes/">Notes</a>
+      <a href="../blog/">Blog</a>
+      <a href="../projects/" aria-current="page">Projects</a>
+      <a href="../quizzing/">Quizzing</a>
+      <a href="../music/">Music &amp; Films</a>
+      <a href="../wiki/">Wikipedia Favorites</a>
+      </nav>
+      <button type="button" id="theme" aria-label="Switch between light and dark mode" title="Light / dark"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="panel">
+      <main>
+    <h1>Projects</h1>
+
+    <!-- one <li> per project, newest first. RP1 links straight to projects/RP1.pdf: put the report there with exactly that name. -->
+    <ol class="listing plain">
+      <li>
+        <div>
+          <div class="what"><a href="../projects/RP1.pdf">RP1: Quantum Geometry and the Wigner Function</a></div>
+        </div>
+      </li>
+    </ol>
+      </main>
+
+    </div>
+    <div class="bgnote">The background you are seeing is the sine circle map with omega=17/29. Dragging your mouse imparts random phases under the cursor.<br>The map being evolved: &theta;&prime; = &theta; + &Omega; &minus; (K/2&pi;) sin(2&pi;&theta;) mod 1, with &Omega; = 17/29 and K = 1, each site coupled to its four neighbours.</div>
+  </div>
+</body>
+</html>

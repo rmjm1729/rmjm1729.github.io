@@ -1,0 +1,74 @@
+<!-- Copy this file to blog/<short-title>/index.html, then:
+     1. change the title, date and text,
+     2. add a line to blog/index.html,
+     3. keep the KaTeX lines only if the post has maths.
+     Inline maths: \( a^2+b^2=c^2 \)    Display maths: \[ \int_0^\infty e^{-x}\,dx = 1 \]
+     A footnote is a <sup> in the text plus a matching <li> in the footnotes list, as below. -->
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Rebuilt the site · Srinivasa Ramanujam</title>
+  <meta name="description" content="Personal page of Srinivasa Ramanujam, physics at IISER Kolkata. Notes, a blog and projects.">
+  <script>
+    try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="../../assets/js/site.js"></script>
+</head>
+<body>
+  <canvas id="bg" class="bg" aria-hidden="true"></canvas>
+  <div class="bar">
+    <div class="bar-in">
+      <a class="brand" href="../../">~/rmjm<span class="cur" aria-hidden="true"></span></a>
+      <nav aria-label="Main navigation">
+      <a href="../../">Home</a>
+      <a href="../../notes/">Notes</a>
+      <a href="../../blog/" aria-current="page">Blog</a>
+      <a href="../../projects/">Projects</a>
+      <a href="../../quizzing/">Quizzing</a>
+      <a href="../../music/">Music &amp; Films</a>
+      <a href="../../wiki/">Wikipedia Favorites</a>
+      </nav>
+      <button type="button" id="theme" aria-label="Switch between light and dark mode" title="Light / dark"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="panel">
+      <main>
+    <article class="prose">
+      <h1>Rebuilt the site</h1>
+      <p class="meta"><time datetime="2026-12-15">2026-12-15</time></p>
+
+      <p>The site is now a handful of plain HTML files and one stylesheet, with a separate page each for notes, the blog and projects. Old links like <code>/#music</code> still land in the right place.</p>
+
+      <p>Maths on posts is typeset with KaTeX, for example the energy \(\omega_p=\sqrt{\lvert\mathbf{p}\rvert^2+m^2}\) of a free relativistic particle.<sup id="fnref:1" role="doc-noteref"><a href="#fn:1" class="footnote" rel="footnote">1</a></sup> Display equations work too:</p>
+
+      <p>\[\int_{-\infty}^{\infty} e^{-a x^2}\,dx=\sqrt{\frac{\pi}{a}},\qquad a>0.\]</p>
+
+      <p>On a wide screen the footnote above moves out into the margin.</p>
+
+      <div class="footnotes" role="doc-endnotes">
+        <ol>
+          <li id="fn:1"><p>Natural units, \(c=\hbar=1\). <a href="#fnref:1" class="reversefootnote" role="doc-backlink">&#8617;</a></p></li>
+        </ol>
+      </div>
+    </article>
+
+    <nav class="adjacent" aria-label="Other entries">
+      <span></span>
+      <span></span>
+    </nav>
+      </main>
+
+    </div>
+    <div class="bgnote">The background you are seeing is the sine circle map with omega=17/29. Dragging your mouse imparts random phases under the cursor.<br>The map being evolved: &theta;&prime; = &theta; + &Omega; &minus; (K/2&pi;) sin(2&pi;&theta;) mod 1, with &Omega; = 17/29 and K = 1, each site coupled to its four neighbours.</div>
+  </div>
+</body>
+</html>

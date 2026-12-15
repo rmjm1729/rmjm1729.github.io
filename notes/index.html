@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Notes · Srinivasa Ramanujam</title>
+  <meta name="description" content="Personal page of Srinivasa Ramanujam, physics at IISER Kolkata. Notes, a blog and projects.">
+  <script>
+    try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script defer src="../assets/js/site.js"></script>
+</head>
+<body>
+  <canvas id="bg" class="bg" aria-hidden="true"></canvas>
+  <div class="bar">
+    <div class="bar-in">
+      <a class="brand" href="../">~/rmjm<span class="cur" aria-hidden="true"></span></a>
+      <nav aria-label="Main navigation">
+      <a href="../">Home</a>
+      <a href="../notes/" aria-current="page">Notes</a>
+      <a href="../blog/">Blog</a>
+      <a href="../projects/">Projects</a>
+      <a href="../quizzing/">Quizzing</a>
+      <a href="../music/">Music &amp; Films</a>
+      <a href="../wiki/">Wikipedia Favorites</a>
+      </nav>
+      <button type="button" id="theme" aria-label="Switch between light and dark mode" title="Light / dark"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="panel">
+      <main>
+    <h1>Notes</h1>
+    <p>These are handwritten notes from coursework at IISER Kolkata which were typeset by Claude.</p>
+
+    <!-- one <li> per note. To show a version and compile date, add them to the .sub line:
+         Fall 2026 · v2 · compiled 2027-01-10 · pdf -->
+    <ol class="listing">
+      <li>
+        <span class="id">PH4106</span>
+        <div>
+          <div class="what"><a href="../notes/QFT.pdf">Quantum Field Theory</a></div>
+          <div class="sub">Fall 2026 · <a href="../notes/QFT.pdf">pdf</a></div>
+          <p class="abs">A not so gentle introduction to quantum field theory. Starts with Relativistic QM and Classical Field Theory and proceeds till Mandelstam Variables and Feynman Diagrams.</p>
+        </div>
+      </li>
+      <li>
+        <span class="id">PH4104</span>
+        <div>
+          <div class="what"><a href="../notes/NLD.pdf">Non Linear Dynamics</a></div>
+          <div class="sub"><a href="../notes/NLD.pdf">pdf</a></div>
+          <p class="abs">A course covering all of Strogatz's classic book, and additionally covers transport, a gentle introduction to KAM theorem and other advanced topics.</p>
+        </div>
+      </li>
+    </ol>
+      </main>
+
+    </div>
+    <div class="bgnote">The background you are seeing is the sine circle map with omega=17/29. Dragging your mouse imparts random phases under the cursor.<br>The map being evolved: &theta;&prime; = &theta; + &Omega; &minus; (K/2&pi;) sin(2&pi;&theta;) mod 1, with &Omega; = 17/29 and K = 1, each site coupled to its four neighbours.</div>
+  </div>
+</body>
+</html>
